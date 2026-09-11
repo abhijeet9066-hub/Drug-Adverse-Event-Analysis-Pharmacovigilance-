@@ -1,23 +1,32 @@
--- Power BI DAX Measures for Drug Adverse Event Pharmacovigilance
+Total Screened Pairs =
+COUNTROWS(Signals)
 
-Total Records = COUNTROWS('powerbi_fact_main')
-
-Distinct Entities = DISTINCTCOUNT('powerbi_fact_main'[id])
-
-Average Value = AVERAGE('powerbi_fact_main'[value])
-
-High Risk Count =
+Flagged Pairs =
 CALCULATE(
-    [Total Records],
-    'powerbi_fact_main'[target] = 1
+    COUNTROWS(Signals),
+    Signals[screening_flag] = 1
 )
 
-High Risk Rate =
-DIVIDE([High Risk Count], [Total Records])
+Flagged Pair Share =
+DIVIDE(
+    [Flagged Pairs],
+    [Total Screened Pairs]
+)
 
-YoY Change =
-VAR CurrentValue = [Total Records]
-VAR PreviousValue =
-    CALCULATE([Total Records], DATEADD('Calendar'[Date], -1, YEAR))
-RETURN
-DIVIDE(CurrentValue - PreviousValue, PreviousValue)
+Distinct Watchlist Drugs =
+DISTINCTCOUNT(Signals[drug_term])
+
+Distinct Reactions Screened =
+DISTINCTCOUNT(Signals[reaction_term])
+
+Median ROR =
+MEDIAN(Signals[ror])
+
+Median PRR =
+MEDIAN(Signals[prr])
+
+Pairs With >= 5 Reports =
+CALCULATE(
+    COUNTROWS(Signals),
+    Signals[pair_count] >= 5
+)

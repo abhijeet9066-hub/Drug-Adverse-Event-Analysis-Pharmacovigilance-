@@ -1,0 +1,37 @@
+{
+  "source": "FDA openFDA Drug Adverse Event API",
+  "endpoint": "https://api.fda.gov/drug/event.json",
+  "accessed_at_utc": "2026-09-11T06:35:50.951025+00:00",
+  "receivedate_start": "20240101",
+  "receivedate_end": "20241231",
+  "background_report_total": 1319106,
+  "watchlist_generic_names": [
+    "SEMAGLUTIDE",
+    "METFORMIN HYDROCHLORIDE",
+    "ATORVASTATIN CALCIUM",
+    "APIXABAN",
+    "AMOXICILLIN"
+  ],
+  "top_reactions_per_drug": 20,
+  "global_reaction_limit": 1000,
+  "api_key_used": false,
+  "openfda_meta_sample": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-07-30",
+    "results": {
+      "skip": 0,
+      "limit": 1,
+      "total": 1319106
+    }
+  },
+  "global_count_meta_sample": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-07-30"
+  },
+  "generated_pair_rows": 100,
+  "interpretation": "Aggregate reporting snapshot for disproportionality screening. Counts do not establish causality or incidence."
+}

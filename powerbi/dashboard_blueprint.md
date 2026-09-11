@@ -1,32 +1,59 @@
-# Power BI Dashboard Blueprint — Drug Adverse Event Pharmacovigilance
+# Power BI Dashboard Blueprint
 
-## Data Source
-Import `data/processed/powerbi_fact_main.csv`.
+## Page 1 — Executive Pharmacovigilance Overview
 
-## Model
-Create a Calendar table and relate it to the main date field.
+Cards:
+- background adverse-event reports in snapshot
+- watchlist drugs represented
+- screened drug–reaction pairs
+- educational screening flags
+- distinct reaction terms
 
-## Pages
+Mandatory visible note:
 
-### 1. Executive Overview
-- KPI cards: Total Records, High Risk Rate, Average Value
-- Monthly trend line chart
-- Top categories bar chart
+> Spontaneous adverse-event reports do not establish causality or incidence. Screening metrics are for prioritization only.
 
-### 2. Deep-Dive Analysis
-- Slicers: date, region/category, segment
-- Matrix table with category performance
-- Drill-through page for individual case/entity
+## Page 2 — Drug–Reaction Screening Matrix
 
-### 3. ML Insights
-- Prediction probability distribution
-- Feature importance bar chart
-- Confusion matrix table from model output
+Matrix:
+- rows: drug_term
+- columns: reaction_term
+- values: pair_count / ROR / PRR
 
-### 4. Recommendations
-- Risk segments
-- Business/clinical actions
-- Monitoring plan
+Filters:
+- minimum pair count
+- screening flag
+- drug
 
-## Design
-Use a clean blue/white executive theme. Keep 4–6 visuals per page.
+## Page 3 — ROR / PRR Exploration
+
+Scatter:
+- x = PRR
+- y = ROR
+- size = pair_count
+- color/category = drug_term
+
+Reference filters:
+- pair_count >= 5
+- ROR lower CI > 1
+
+## Page 4 — Drug Profile
+
+For selected drug:
+- report total
+- top reaction pairs by count
+- top ROR pairs
+- top PRR pairs
+- confidence-interval table
+
+## Page 5 — Methodology & Limitations
+
+Display:
+- fixed reporting window
+- extraction timestamp
+- openFDA source
+- 2×2 table definition
+- ROR formula
+- PRR formula
+- screening heuristic
+- FDA interpretation limitations

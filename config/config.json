@@ -1,0 +1,20 @@
+{
+  "project": "FDA Adverse Event Signal Screening",
+  "api_endpoint": "https://api.fda.gov/drug/event.json",
+  "receivedate_start": "20240101",
+  "receivedate_end": "20241231",
+  "top_reactions_per_drug": 20,
+  "global_reaction_limit": 1000,
+  "watchlist_generic_names": [
+    "SEMAGLUTIDE",
+    "METFORMIN HYDROCHLORIDE",
+    "ATORVASTATIN CALCIUM",
+    "APIXABAN",
+    "AMOXICILLIN"
+  ],
+  "screening_thresholds": {
+    "minimum_pair_reports": 5,
+    "minimum_prr": 2.0,
+    "minimum_ror_ci_lower": 1.0
+  }
+}

@@ -1,0 +1,7 @@
+asset,layer,source_or_derivation,status,notes
+data/snapshot/extraction_metadata.json,snapshot,FDA openFDA drug/event API,generated,"Records access time, date window, API metadata and watchlist"
+data/snapshot/global_reaction_counts.csv,snapshot,FDA openFDA count query,generated,"Global reaction background within fixed reporting window"
+data/snapshot/drug_reaction_counts.csv,snapshot,FDA openFDA aggregate queries,generated,"Aggregate drug/reaction counts; no patient-level rows published"
+data/processed/faers_signal_screening.csv,processed,src/02_signal_screening.py,generated,"ROR/PRR screening table"
+data/processed/pharmacovigilance.sqlite,warehouse,src/03_build_sqlite.py,generated,"SQLite analytical database"
+data/powerbi/faers_signal_screening.csv,presentation,src/04_export_powerbi.py,generated,"Power BI-ready screening table"

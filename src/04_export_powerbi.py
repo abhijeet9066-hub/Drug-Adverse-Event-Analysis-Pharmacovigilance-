@@ -1,20 +1,26 @@
-import pandas as pd
 from pathlib import Path
-import yaml
+import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
-config = yaml.safe_load(open(ROOT / "config" / "config.yaml", encoding="utf-8"))
+PROCESSED = ROOT / "data" / "processed"
+SNAPSHOT = ROOT / "data" / "snapshot"
+POWERBI = ROOT / "data" / "powerbi"
+POWERBI.mkdir(parents=True, exist_ok=True)
 
-df = pd.read_csv(ROOT / config["processed_data_path"])
-out = ROOT / "data" / "processed" / "powerbi_fact_main.csv"
-df.to_csv(out, index=False)
+FILES = [
+    (PROCESSED / "faers_signal_screening.csv", POWERBI / "faers_signal_screening.csv"),
+    (SNAPSHOT / "drug_totals.csv", POWERBI / "drug_totals.csv"),
+    (SNAPSHOT / "global_reaction_counts.csv", POWERBI / "global_reaction_counts.csv"),
+]
 
-# Data dictionary for Power BI
-dictionary = pd.DataFrame({
-    "column": df.columns,
-    "dtype": [str(df[c].dtype) for c in df.columns],
-    "business_description": ["Update description" for _ in df.columns]
-})
-dictionary.to_csv(ROOT / "powerbi" / "data_dictionary.csv", index=False)
 
-print(f"Power BI fact table exported: {out}")
+def main() -> None:
+    for src, dst in FILES:
+        if not src.exists():
+            raise FileNotFoundError(f"Missing {src}. Run prior pipeline steps first.")
+        shutil.copy2(src, dst)
+        print(f"Exported {dst}")
+
+
+if __name__ == "__main__":
+    main()
